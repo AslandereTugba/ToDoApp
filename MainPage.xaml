@@ -3,56 +3,56 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="CetTodoApp.MainPage">
 
-   <VerticalStackLayout Padding="20" Margin="20">
-       
-       <Border Margin="20" >
-           <VerticalStackLayout Margin="10" Padding="10">
-               <Entry x:Name="Title" Placeholder="Enter a todo Item" />
-               <HorizontalStackLayout Padding="20" Margin="10">
-                    <Label Text="Due Date :" VerticalOptions="Center"></Label>
-                    <DatePicker x:Name="DueDate" VerticalOptions="Center" ></DatePicker>
-               </HorizontalStackLayout>
-               <Button x:Name="AddButton" Text="Save" Clicked="AddButton_OnClicked"></Button>
-               
-               
-           </VerticalStackLayout>
-       </Border>
-       <ListView x:Name="TasksListView" ItemSelected="TasksListView_OnItemSelected">
-           <ListView.ItemTemplate>
-               <DataTemplate>
-                   <ViewCell>
-                       <StackLayout Orientation="Horizontal">
-                            <Label x:Name="TitleLabel" 
-                                   Text="{Binding Title}"   
-                                   VerticalOptions="Center">  
-                                <Label.Triggers>
-                                    <DataTrigger TargetType="Label"
-                                                 Binding="{Binding IsComplete}"
-                                                 Value="True">
-                                        <Setter Property="TextDecorations"
-                                                Value="Strikethrough" />
-                                    </DataTrigger>
-                                    <DataTrigger TargetType="Label"
-                                                 Binding="{Binding IsOverdue}"
-                                                 Value="True">
-                                        <Setter Property="TextColor"
-                                                Value="Red" />
-                                    </DataTrigger>
-                                </Label.Triggers>
-                            </Label>
+    <Grid Padding="20" Margin="20" RowDefinitions="Auto,*">
 
-                            <Label 
-                               Text="{Binding DueDate, StringFormat=' (Due: {0:dd/MM})'}"
-                               VerticalOptions="Center"/>
-                           <CheckBox VerticalOptions="Center" IsChecked="{Binding IsComplete}" IsEnabled="False" ></CheckBox>
+        <Border Grid.Row="0" Margin="20">
+               <VerticalStackLayout Margin="10" Padding="10">
+                   <Entry x:Name="Title" Placeholder="Enter a todo Item" />
+                   <HorizontalStackLayout Padding="20" Margin="10">
+                        <Label Text="Due Date :" VerticalOptions="Center"></Label>
+                        <DatePicker x:Name="DueDate" VerticalOptions="Center" ></DatePicker>
+                   </HorizontalStackLayout>
+                   <Button x:Name="AddButton" Text="Save" Clicked="AddButton_OnClicked"></Button>
+               
+               
+               </VerticalStackLayout>
+           </Border>
+            <ListView Grid.Row="1" x:Name="TasksListView" ItemSelected="TasksListView_OnItemSelected">
+            <ListView.ItemTemplate>
+                   <DataTemplate>
+                       <ViewCell>
+                           <StackLayout Orientation="Horizontal">
+                                <Label x:Name="TitleLabel" 
+                                       Text="{Binding Title}"   
+                                       VerticalOptions="Center">  
+                                    <Label.Triggers>
+                                        <DataTrigger TargetType="Label"
+                                                     Binding="{Binding IsComplete}"
+                                                     Value="True">
+                                            <Setter Property="TextDecorations"
+                                                    Value="Strikethrough" />
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Label"
+                                                     Binding="{Binding IsOverdue}"
+                                                     Value="True">
+                                            <Setter Property="TextColor"
+                                                    Value="Red" />
+                                        </DataTrigger>
+                                    </Label.Triggers>
+                                </Label>
+
+                                <Label 
+                                   Text="{Binding DueDate, StringFormat=' (Due: {0:dd/MM})'}"
+                                   VerticalOptions="Center"/>
+                               <CheckBox VerticalOptions="Center" IsChecked="{Binding IsComplete}" IsEnabled="False" ></CheckBox>
                          
-                       </StackLayout>
-                       </ViewCell>
-                   </DataTemplate>
-               </ListView.ItemTemplate>
-           </ListView>
-       
-       
-   </VerticalStackLayout>
+                           </StackLayout>
+                           </ViewCell>
+                       </DataTemplate>
+                   </ListView.ItemTemplate>
+               </ListView>
+
+
+    </Grid>
 
 </ContentPage>
