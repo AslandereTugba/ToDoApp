@@ -29,8 +29,14 @@
                                     <DataTrigger TargetType="Label"
                                                  Binding="{Binding IsComplete}"
                                                  Value="True">
-                                            <Setter Property="TextDecorations"
-                                                    Value="Strikethrough" />
+                                        <Setter Property="TextDecorations"
+                                                Value="Strikethrough" />
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Label"
+                                                 Binding="{Binding IsOverdue}"
+                                                 Value="True">
+                                        <Setter Property="TextColor"
+                                                Value="Red" />
                                     </DataTrigger>
                                 </Label.Triggers>
                             </Label>

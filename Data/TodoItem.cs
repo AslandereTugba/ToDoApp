@@ -7,7 +7,7 @@ public class TodoItem
     public DateTime DueDate { get; set; }
     public DateTime CreatedDate {get; set;}
     public bool IsComplete { get; set; }
-
+    public bool IsOverdue => !IsComplete && DueDate.Date < DateTime.Today;
     public TodoItem()
     {
         CreatedDate = DateTime.Now;
