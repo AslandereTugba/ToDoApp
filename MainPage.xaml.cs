@@ -19,8 +19,20 @@ public partial class MainPage : ContentPage
     }
 
 
-    private void AddButton_OnClicked(object? sender, EventArgs e)
+    private async void AddButton_OnClicked(object? sender, EventArgs e)
     {
+        if (string.IsNullOrWhiteSpace(Title.Text))
+        {
+            await DisplayAlert("Missing title","Please enter a title for your task.","OK");
+            return;
+        }
+
+        if (DueDate.Date < DateTime.Today)
+        { 
+            await DisplayAlert("Invalid due date", "Due date cannot be earlier than today.", "OK");
+            return;
+        }
+
         FakeDb.AddToDo(Title.Text, DueDate.Date);
         Title.Text = string.Empty;
         DueDate.Date=DateTime.Now;
