@@ -59,11 +59,21 @@ namespace CetTodoApp.Data
         public async Task<List<TodoItem>> GetRecentlyCompletedOrNotCompletedAsync()
         {
             await InitAsync();
+            var threshold = DateTime.Now.AddDays(-1);
+
             return await _database!
                 .Table<TodoItem>()
-                .Where(t => !t.IsComplete || (t.IsComplete && t.DueDate.AddDays(-1) < DateTime.Now))
+                .Where(t =>
+                    !t.IsComplete ||          
+                    (t.IsComplete && t.DueDate > threshold)  
+                )
                 .OrderByDescending(t => t.DueDate)
                 .ToListAsync();
+        }
+        public async Task DeleteAsync(TodoItem item)
+        {
+            await InitAsync();
+            await _database!.DeleteAsync(item);
         }
     }
 }

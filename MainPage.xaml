@@ -21,7 +21,14 @@
             <ListView.ItemTemplate>
                    <DataTemplate>
                        <ViewCell>
-                           <StackLayout Orientation="Horizontal">
+                           
+                        <ViewCell.ContextActions>
+                            <MenuItem Text="Delete"
+                              Clicked="DeleteMenuItem_OnClicked"
+                              CommandParameter="{Binding .}" />
+                        </ViewCell.ContextActions>
+                           
+                        <StackLayout Orientation="Horizontal">
                                 <Label x:Name="TitleLabel" 
                                        Text="{Binding Title}"   
                                        VerticalOptions="Center">  
